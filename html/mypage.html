@@ -9,9 +9,9 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
   <!-- CSS (home.css는 하단 메뉴 및 로고 공통 스타일을 공유합니다) -->
-  <link rel="stylesheet" href="/css/common.css">
-  <link rel="stylesheet" href="/css/home.css">
-  <link rel="stylesheet" href="/css/mypage.css">
+  <link rel="stylesheet" href="../css/common.css">
+  <link rel="stylesheet" href="../css/home.css">
+  <link rel="stylesheet" href="../css/mypage.css">
   <!-- 반응형 레이아웃: 기기별 크기·노치·키보드·가로 모드 보정 -->
   <link rel="stylesheet" href="../css/responsive.css">
   <!-- 컴백홈(cbhome) 로고 클릭 커서 및 스타일 적용 -->
@@ -28,7 +28,7 @@
       <!-- 상단 로고 바 -->
       <div class="mypage-topbar">
         <div class="topbar-logo">
-          <img src="/image/t_gather_text_logo.png" alt="T-Gather">
+          <img src="../image/t_gather_text_logo.png" alt="T-Gather">
         </div>
       </div>
 
@@ -199,16 +199,16 @@
   </div>
 
   <!-- 자바스크립트 로드 (common.js가 가장 먼저 로드되어 세션 및 라우팅 제어) -->
-  <script src="/script/common.js"></script>
+  <script src="../script/common.js"></script>
   <script src="../script/api-proxy.js"></script>
   <!-- 마이페이지 전용 비즈니스 로직 스크립트 (ES Module) -->
-  <script type="module" src="/script/mypage.js"></script>
+  <script type="module" src="../script/mypage.js"></script>
   
   <!-- 로그인 필수 접근 제어 실행 -->
   <script>
     requireLogin();
   </script>
-  <script type="module" src="/script/nav-badge.js"></script>
+  <script type="module" src="../script/nav-badge.js"></script>
   <!-- 컴백홈(cbhome) 로고 클릭 시 홈 복귀 및 상태 초기화 기능 -->
   <script src="../script/cbhome.js"></script>
 </body>

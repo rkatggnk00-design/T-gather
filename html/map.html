@@ -92,7 +92,7 @@
       
       <!-- 상단 로고 바 -->
       <header class="top-header">
-        <div class="topbar-logo"><img src="/image/t_gather_text_logo.png" alt="T-Gather"></div>
+        <div class="topbar-logo"><img src="../image/t_gather_text_logo.png" alt="T-Gather"></div>
       </header>
 
       <!-- 지역 검색 및 글쓰기 버튼 바 -->
@@ -233,17 +233,27 @@
         if (!kakaoJsKey) throw new Error('KAKAO_API_KEY가 비어 있습니다.');
         const kakaoScript = document.createElement('script');
         kakaoScript.src = `//dapi.kakao.com/v2/maps/sdk.js?appkey=${encodeURIComponent(kakaoJsKey)}&libraries=services&autoload=false`;
+        kakaoScript.onload = () => {
+          try {
+            if (!window.kakao?.maps?.load) throw new Error('카카오 지도 SDK 초기화 실패');
+            initKakaoMap();
+          } catch (err) {
+            showMapLoadError(err);
+          }
+        };
+        kakaoScript.onerror = () => showMapLoadError(new Error('카카오 지도 SDK 다운로드 실패: 허용 도메인과 JavaScript 키를 확인해 주세요.'));
         document.head.appendChild(kakaoScript);
-        kakaoScript.onload = initKakaoMap;
       })
-      .catch(err => {
-        console.error('카카오 지도 SDK 키 로드 실패:', err);
-        const errEl = document.getElementById('routeError');
-        if (errEl) {
-          errEl.textContent = '지도 설정을 불러오지 못했습니다. Supabase api-proxy 배포 상태를 확인해 주세요.';
-          errEl.style.display = 'block';
-        }
-      });
+      .catch(showMapLoadError);
+
+    function showMapLoadError(err) {
+      console.error('카카오 지도 로드 실패:', err);
+      const errEl = document.getElementById('routeError');
+      if (errEl) {
+        errEl.textContent = '지도 로드 실패: ' + err.message;
+        errEl.style.display = 'block';
+      }
+    }
 
     function initKakaoMap() {
       kakao.maps.load(() => {
