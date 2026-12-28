@@ -228,11 +228,12 @@
       location.href = query ? `write.html?${query}` : 'write.html';
     });
 
-    window.getPublicConfig()
+    // 개인 포트폴리오용 JavaScript 키 (카카오 지도 SDK 전용)
+    Promise.resolve({ kakaoJsKey: 'aee33c8e9ca481baa716719791d6dc84' })
       .then(({ kakaoJsKey }) => {
         if (!kakaoJsKey) throw new Error('KAKAO_API_KEY가 비어 있습니다.');
         const kakaoScript = document.createElement('script');
-        kakaoScript.src = `//dapi.kakao.com/v2/maps/sdk.js?appkey=${encodeURIComponent(kakaoJsKey)}&libraries=services&autoload=false`;
+        kakaoScript.src = `https://dapi.kakao.com/v2/maps/sdk.js?appkey=${encodeURIComponent(kakaoJsKey)}&libraries=services&autoload=false`;
         kakaoScript.onload = () => {
           try {
             if (!window.kakao?.maps?.load) throw new Error('카카오 지도 SDK 초기화 실패');
